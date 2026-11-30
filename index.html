@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080e19">
+  <title>DEVOPS LAB — Environnement pédagogique</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon">◈</span>
+      <div>
+        <h2>Haithem<span>DevOps</span></h2>
+        <small>ENVIRONNEMENT PÉDAGOGIQUE</small>
+      </div>
+    </div>
+
+    <div class="profile">
+      <div class="avatar">DEV</div>
+      <div><strong>Espace développeur</strong><small>Mode simulation locale</small></div>
+    </div>
+
+    <p class="nav-label">ESPACE DE TRAVAIL</p>
+    <button class="nav active" data-page="overview">◫ Vue générale</button>
+    <button class="nav" data-page="editor">⌘ Éditeur de code</button>
+    <button class="nav" data-page="preview">▣ Aperçu de l'application</button>
+
+    <p class="nav-label">GESTION DES VERSIONS</p>
+    <button class="nav" data-page="terminal">$_ Terminal Git</button>
+    <button class="nav" data-page="repository">◈ Dépôt Git</button>
+
+    <p class="nav-label">INTÉGRATION ET LIVRAISON</p>
+    <button class="nav" data-page="pipeline">⇢ Pipeline CI/CD</button>
+    <button class="nav" data-page="deployment">☁ Déploiement</button>
+    <button class="nav" data-page="history">◷ Historique</button>
+
+    <div class="sidebar-bottom">
+      <span class="status-dot"></span> SIMULATION LOCALE ACTIVE
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="heading">
+        <small>DEVOPS LAB / ENVIRONNEMENT</small>
+        <h1 id="pageTitle">Vue générale</h1>
+      </div>
+      <div class="top-actions">
+        <span class="local-badge">● MODE LOCAL</span>
+        <button class="reset-btn" id="resetBtn">↻ Réinitialiser</button>
+      </div>
+    </header>
+
+    <!-- VUE GÉNÉRALE -->
+    <section class="page active" id="overview">
+      <div class="welcome">
+        <div>
+          <span class="eyebrow">VOTRE PARCOURS DEVOPS COMMENCE ICI</span>
+          <h2>Du code au déploiement :<span>maîtriser le pipeline CI/CD.</span></h2>
+          <p>Développez votre application, gérez ses versions et découvrez le fonctionnement du CI/CD.</p>
+          <button class="primary-btn" data-go="editor">Commencer le développement →</button>
+        </div>
+        <div class="welcome-art">⌘</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><small>COMMITS</small><strong id="commitCount">0</strong><span>Versions enregistrées</span></div>
+        <div class="stat-card"><small>EXÉCUTIONS</small><strong id="pipelineCount">0</strong><span>Exécutions du pipeline</span></div>
+        <div class="stat-card"><small>TAUX DE RÉUSSITE</small><strong id="successRate">0 %</strong><span>Résultats des pipelines</span></div>
+        <div class="stat-card"><small>DÉPLOIEMENT</small><strong id="deployStatus">En attente</strong><span>Publication simulée</span></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div><h3>Architecture CI/CD</h3><p>Cycle complet de livraison logicielle</p></div>
+          <span class="live-label">● MODÈLE ACTIF</span>
+        </div>
+        <div class="architecture">
+          <div class="arch-node"><span>⌘</span><strong>Développeur</strong><small>Écriture du code</small></div>
+          <b>→</b>
+          <div class="arch-node"><span>◈</span><strong>GitHub</strong><small>Dépôt distant</small></div>
+          <b>→</b>
+          <div class="arch-node"><span>⚙</span><strong>Actions</strong><small>Automatisation CI/CD</small></div>
+          <b>→</b>
+          <div class="arch-node"><span>☁</span><strong>Pages</strong><small>Publication</small></div>
+        </div>
+      </div>
+
+      <div class="two-columns">
+        <div class="panel">
+          <h3>Votre mission</h3>
+          <p class="muted">Vous êtes le développeur. Réalisez les étapes suivantes :</p>
+          <ol class="mission-list">
+            <li>Développer votre application.</li>
+            <li>Enregistrer les fichiers source.</li>
+            <li>Exécuter les commandes Git.</li>
+            <li>Envoyer les modifications vers le dépôt.</li>
+            <li>Analyser le pipeline CI/CD.</li>
+            <li>Déployer l'application.</li>
+          </ol>
+        </div>
+        <div class="panel">
+          <h3>Objectifs pédagogiques</h3>
+          <div class="objective"><span>01</span> Comprendre Git et le contrôle de versions</div>
+          <div class="objective"><span>02</span> Comprendre l'intégration continue</div>
+          <div class="objective"><span>03</span> Comprendre la livraison et le déploiement continus</div>
+          <div class="objective"><span>04</span> Détecter et corriger les erreurs du pipeline</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉDITEUR -->
+    <section class="page" id="editor">
+      <div class="section-intro">
+        <h2>Espace de développement</h2>
+        <p>Écrivez et modifiez votre propre code. Vous êtes le développeur.</p>
+      </div>
+      <div class="editor-layout">
+        <div class="file-explorer">
+          <h3>EXPLORATEUR</h3>
+          <div class="folder">▾ mon-application</div>
+          <button class="file active" data-file="index.html">🌐 index.html</button>
+          <button class="file" data-file="style.css">🎨 style.css</button>
+          <button class="file" data-file="script.js">JS script.js</button>
+          <div class="file-info">3 fichiers source</div>
+        </div>
+        <div class="editor-panel">
+          <div class="editor-toolbar"><span id="currentFilename">index.html</span><span id="fileState">● Enregistré</span></div>
+          <textarea id="codeEditor" spellcheck="false" aria-label="Éditeur de code"></textarea>
+          <div class="editor-footer">
+            <span>HTML / CSS / JavaScript</span>
+            <button class="primary-btn" id="saveBtn">Enregistrer les modifications</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel info-panel">
+        <strong>Conseil du développeur</strong>
+        <p>Modifiez vos fichiers et enregistrez-les. Ensuite, utilisez le terminal Git pour suivre vos modifications et créer un commit.</p>
+      </div>
+    </section>
+
+    <!-- APERÇU -->
+    <section class="page" id="preview">
+      <div class="section-intro"><h2>Aperçu de l'application</h2><p>Visualisez le résultat de votre développement.</p></div>
+      <div class="preview-toolbar">
+        <span>● Aperçu local simulé</span>
+        <button class="secondary-btn" id="refreshPreview">↻ Actualiser</button>
+      </div>
+      <iframe id="appPreview" title="Aperçu de l'application"></iframe>
+    </section>
+
+    <!-- TERMINAL -->
+    <section class="page" id="terminal">
+      <div class="section-intro"><h2>Terminal Git</h2><p>Saisissez vous-même les commandes Git.</p></div>
+      <div class="terminal">
+        <div class="terminal-header"><span>●</span><span>●</span><span>●</span><strong>developpeur@devops-lab : ~</strong></div>
+        <div id="terminalOutput" class="terminal-output">
+          <p class="terminal-info">Bienvenue dans le terminal de DEVOPS LAB.</p>
+          <p>Saisissez <b>help</b> pour afficher les commandes disponibles.</p>
+          <p class="terminal-success">✓ Dépôt local initialisé.</p>
+        </div>
+        <form id="terminalForm">
+          <label>developpeur@devops-lab:~$</label>
+          <input id="commandInput" autocomplete="off" placeholder="Saisissez une commande..." aria-label="Commande Git">
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Commandes disponibles</h3>
+        <div class="command-list">
+          <code>git status</code><code>git add .</code>
+          <code>git commit -m "message"</code><code>git push origin main</code>
+          <code>git log</code><code>git branch</code><code>git remote -v</code><code>help</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÉPÔT -->
+    <section class="page" id="repository">
+      <div class="section-intro"><h2>Dépôt GitHub</h2><p>Découvrez comment les modifications locales arrivent dans le dépôt distant.</p></div>
+      <div class="repo-card">
+        <div class="repo-title"><span class="repo-icon">◈</span><div><h3>mon-application</h3><small>Public · branche main · simulation</small></div></div>
+        <div class="repo-details">
+          <div><small>BRANCHE</small><strong>main</strong></div>
+          <div><small>COMMITS</small><strong id="repoCommits">0</strong></div>
+          <div><small>DÉPÔT DISTANT</small><strong id="remoteStatus">Non synchronisé</strong></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Cycle de vie des modifications</h3>
+        <div class="git-flow">
+          <div><span>01</span><strong>Répertoire de travail</strong><small>Fichiers modifiés</small></div>
+          <div><span>02</span><strong>Zone de préparation</strong><small>git add .</small></div>
+          <div><span>03</span><strong>Dépôt local</strong><small>git commit</small></div>
+          <div><span>04</span><strong>Dépôt distant</strong><small>git push</small></div>
+        </div>
+      </div>
+      <div class="panel"><h3>Historique des commits</h3><div id="commitHistory" class="history-list">Aucun commit pour le moment.</div></div>
+    </section>
+
+    <!-- PIPELINE -->
+    <section class="page" id="pipeline">
+      <div class="section-intro"><h2>Explorateur du pipeline CI/CD</h2><p>Analysez chaque étape exécutée après un envoi vers le dépôt distant.</p></div>
+      <div class="pipeline-summary">
+        <div><small>FLUX DE TRAVAIL</small><strong>main.yml</strong></div>
+        <div><small>DÉCLENCHEUR</small><strong>Push vers main</strong></div>
+        <div><small>ÉTAT</small><strong id="pipelineStatus">En attente</strong></div>
+        <div><small>EXÉCUTION</small><strong id="runNumber">#0</strong></div>
+      </div>
+      <div class="pipeline-stages">
+        <div class="stage" data-stage="checkout"><span class="stage-icon">01</span><div><h3>Récupération du code</h3><p>Récupérer le code source depuis le dépôt distant.</p></div><span class="stage-status">En attente</span></div>
+        <div class="stage" data-stage="build"><span class="stage-icon">02</span><div><h3>Construction</h3><p>Préparer l'application et vérifier les fichiers du projet.</p></div><span class="stage-status">En attente</span></div>
+        <div class="stage" data-stage="test"><span class="stage-icon">03</span><div><h3>Tests</h3><p>Exécuter les tests automatisés et les contrôles qualité.</p></div><span class="stage-status">En attente</span></div>
+        <div class="stage" data-stage="artifact"><span class="stage-icon">04</span><div><h3>Création de l'artefact</h3><p>Préparer le paquet de fichiers à déployer.</p></div><span class="stage-status">En attente</span></div>
+        <div class="stage" data-stage="deploy"><span class="stage-icon">05</span><div><h3>Déploiement</h3><p>Publier l'application dans l'environnement simulé.</p></div><span class="stage-status">En attente</span></div>
+      </div>
+      <div class="pipeline-controls">
+        <label class="failure-toggle"><input type="checkbox" id="failureToggle"> Simuler un échec des tests</label>
+        <button class="secondary-btn" id="clearPipeline">Effacer les journaux</button>
+      </div>
+      <div class="panel">
+        <div class="panel-heading"><div><h3>Journaux d'exécution</h3><p>Détails des opérations du pipeline</p></div><span class="live-label">● CONSOLE</span></div>
+        <div class="pipeline-logs" id="pipelineLogs"><p>En attente d'un événement push...</p></div>
+      </div>
+      <div class="panel explanation" id="stageExplanation">
+        <h3>Comment fonctionne le pipeline ?</h3>
+        <p>Un pipeline est une suite automatisée d'étapes. Chaque étape requise doit réussir avant de passer à la suivante.</p>
+      </div>
+    </section>
+
+    <!-- DÉPLOIEMENT -->
+    <section class="page" id="deployment">
+      <div class="section-intro"><h2>Centre de déploiement</h2><p>Suivez la publication simulée de votre application.</p></div>
+      <div class="deployment-card">
+        <div class="deployment-symbol">☁</div>
+        <h2 id="deploymentTitle">Aucun déploiement effectué</h2>
+        <p id="deploymentMessage">Envoyez votre code et terminez le pipeline CI/CD.</p>
+        <span class="deploy-badge" id="deploymentBadge">NON PUBLIÉ</span>
+      </div>
+      <div class="panel">
+        <h3>Cycle de déploiement</h3>
+        <div class="deploy-steps">
+          <div>✓ Code source</div>
+          <div>✓ Construction et tests</div>
+          <div>✓ Préparation de l'artefact</div>
+          <div id="finalDeployStep">○ Publication en attente</div>
+        </div>
+        <button class="primary-btn" id="openApp" disabled>Ouvrir l'application publiée ↗</button>
+      </div>
+    </section>
+
+    <!-- HISTORIQUE -->
+    <section class="page" id="history">
+      <div class="section-intro"><h2>Historique des exécutions</h2><p>Consultez les résultats de vos pipelines CI/CD.</p></div>
+      <div class="panel"><div id="executionHistory">Aucune exécution pour le moment.</div></div>
+    </section>
+
+    <footer>DEVOPS LAB · ENVIRONNEMENT PÉDAGOGIQUE · SIMULATION LOCALE</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
